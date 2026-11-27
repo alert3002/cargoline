@@ -224,8 +224,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
           const SizedBox(height: 14),
           Text(
             s.isRu
-                ? 'Вставьте адрес из Pinduoduo / 1688 / Taobao или с главной.'
-                : 'Суроғаро аз маркетплейс ё аз Асосӣ гузоред.',
+                ? 'Вставьте адрес склада с главной или из заказа.'
+                : 'Суроғаи анборро аз Асосӣ ё аз фармоиш гузоред.',
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 10),

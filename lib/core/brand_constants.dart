@@ -1,4 +1,4 @@
-/// Brand phones, links and marketplace URLs.
+/// Brand phones, links and bank URLs.
 class BrandConstants {
   static const adminPhone = '992926277667';
   static const adminPhoneDisplay = '+992 92 627 7667';
@@ -24,65 +24,6 @@ class BrandConstants {
       Uri.parse('https://t.me/+$adminPhone');
   static Uri whatsAppDelivery() =>
       Uri.parse('https://wa.me/$deliveryPhone');
-
-  static const marketplaceUrls = {
-    'pinduoduo': 'https://mobile.yangkeduo.com',
-    '1688': 'https://m.1688.com',
-    'taobao': 'https://m.taobao.com',
-    'poizon': 'https://www.poizon.com',
-  };
-
-  /// Android package ids (for intent / queries).
-  static const marketplacePackages = {
-    'pinduoduo': 'com.xunmeng.pinduoduo',
-    '1688': 'com.alibaba.wireless',
-    'taobao': 'com.taobao.taobao',
-    'poizon': 'com.dewu.buyer',
-  };
-
-  /// Try native apps first, then store.
-  static const marketplaceAppSchemes = {
-    'pinduoduo': [
-      'pinduoduo://home',
-      'pinduoduo://',
-      'pddopen://',
-      'yangkeduo://',
-    ],
-    '1688': [
-      'wireless1688://',
-      'alibaba://',
-      '1688://',
-    ],
-    'taobao': [
-      'taobao://',
-      'tbopen://m.taobao.com/tbopen/index.html',
-      'tmall://',
-    ],
-    'poizon': [
-      'dewuapp://home',
-      'dewuapp://',
-      'poizon://',
-      'duapp://',
-    ],
-  };
-
-  static const marketplaceStoreUrls = {
-    'pinduoduo':
-        'https://play.google.com/store/apps/details?id=com.xunmeng.pinduoduo',
-    '1688':
-        'https://play.google.com/store/apps/details?id=com.alibaba.wireless',
-    'taobao':
-        'https://play.google.com/store/apps/details?id=com.taobao.taobao',
-    'poizon':
-        'https://play.google.com/store/apps/details?id=com.dewu.buyer',
-  };
-
-  static const marketplaceIosStoreUrls = {
-    'pinduoduo': 'https://apps.apple.com/app/id1048766978',
-    '1688': 'https://apps.apple.com/app/id507397273',
-    'taobao': 'https://apps.apple.com/app/id387682726',
-    'poizon': 'https://apps.apple.com/app/id1044250891',
-  };
 
   static const bankLinks = {
     'alif': 'https://alif.tj',

@@ -19,7 +19,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -88,53 +87,6 @@ class _HomeScreenState extends State<HomeScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
-  }
-
-  Future<void> _openMarket(String key) async {
-    // 1) Custom schemes — try launch directly (canLaunchUrl is unreliable on Android 11+)
-    final schemes = BrandConstants.marketplaceAppSchemes[key] ?? const <String>[];
-    for (final s in schemes) {
-      try {
-        final ok = await launchUrl(
-          Uri.parse(s),
-          mode: LaunchMode.externalApplication,
-        );
-        if (ok) return;
-      } catch (_) {}
-    }
-
-    // 2) Android package intent (opens installed APK even if not from Play Store)
-    final pkg = BrandConstants.marketplacePackages[key];
-    if (pkg != null && Theme.of(context).platform == TargetPlatform.android) {
-      try {
-        final intent = Uri.parse(
-          'intent://#Intent;scheme=https;package=$pkg;end',
-        );
-        final ok = await launchUrl(intent, mode: LaunchMode.externalApplication);
-        if (ok) return;
-      } catch (_) {}
-    }
-
-    // 3) HTTPS → prefers installed app via App Links / non-browser
-    final web = BrandConstants.marketplaceUrls[key];
-    if (web != null) {
-      try {
-        final ok = await launchUrl(
-          Uri.parse(web),
-          mode: LaunchMode.externalNonBrowserApplication,
-        );
-        if (ok) return;
-      } catch (_) {}
-    }
-
-    // 4) Not installed → store
-    final store = Theme.of(context).platform == TargetPlatform.iOS
-        ? (BrandConstants.marketplaceIosStoreUrls[key] ??
-            BrandConstants.marketplaceStoreUrls[key])
-        : BrandConstants.marketplaceStoreUrls[key];
-    if (store != null) {
-      await launchUrl(Uri.parse(store), mode: LaunchMode.externalApplication);
-    }
   }
 
   Future<void> _refresh() async {
@@ -315,73 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    s.isRu ? 'Внешние магазины' : 'Мағозаҳои беруна',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    s.isRu
-                        ? 'CargoLine.TJ — независимая логистическая компания. Мы не партнёры и не аффилированы с Pinduoduo, Taobao, 1688 и Poizon. Кнопки ниже — только внешние ссылки; оплата в приложении только за нашу доставку.'
-                        : 'CargoLine.TJ — ширкати мустақили логистика аст. Мо ҳамкор ва шарики Pinduoduo, Taobao, 1688 ва Poizon нестем. Тугмаҳои поён танҳо истинодҳои берунаанд; пардохт дар барнома фақат барои расонидани мост.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      height: 1.35,
-                      color: theme.hintColor,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: isDark ? 0.12 : 0.55),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: CargoColors.red.withValues(alpha: 0.85),
-                    width: 1,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    _Market(
-                      label: 'Pinduoduo',
-                      icon: Icons.open_in_new_rounded,
-                      onTap: () => _openMarket('pinduoduo'),
-                    ),
-                    _Market(
-                      label: '1688',
-                      icon: Icons.link_rounded,
-                      onTap: () => _openMarket('1688'),
-                    ),
-                    _Market(
-                      label: 'Taobao',
-                      icon: Icons.public_rounded,
-                      onTap: () => _openMarket('taobao'),
-                    ),
-                    _Market(
-                      label: 'Poizon',
-                      icon: Icons.shopping_bag_outlined,
-                      onTap: () => _openMarket('poizon'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 100),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
               child: _AddressSlider(
                 controller: _addrController,
                 addresses: _addresses.isEmpty
@@ -635,59 +521,6 @@ class _QuickAction extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Market extends StatelessWidget {
-  const _Market({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: Column(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  color: CargoColors.red.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: CargoColors.red.withValues(alpha: 0.22),
-                  ),
-                ),
-                child: Icon(icon, size: 24, color: CargoColors.red),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.onSurface,
-                ),
-              ),
-            ],
           ),
         ),
       ),

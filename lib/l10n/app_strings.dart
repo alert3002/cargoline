@@ -62,8 +62,8 @@ class AppStrings {
   String get howEnterAddress =>
       isRu ? 'Как мне ввести адрес?' : 'Чӣ гуна суроғаро ворид кунам?';
   String get videoGuide => isRu
-      ? 'Видеоинструкция по вводу адреса в Pinduoduo/1688'
-      : 'Видео дастур оиди вориди суроға дар Pinduoduo/1688';
+      ? 'Видеоинструкция по вводу адреса склада'
+      : 'Видео дастур оиди вориди суроғаи анбор';
   String get addTrackCode =>
       isRu ? 'Добавить трек-код' : 'Трек-код илова кунед';
   String get trackCodeHint =>
