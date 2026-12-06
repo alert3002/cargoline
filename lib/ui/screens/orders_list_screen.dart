@@ -11,6 +11,7 @@ import 'package:cargo_line_tj/ui/widgets/pull_refresh.dart';
 import 'package:cargo_line_tj/ui/widgets/empty_state.dart';
 import 'package:cargo_line_tj/ui/widgets/parcel_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -33,37 +34,17 @@ class OrdersListScreen extends StatelessWidget {
   String _tracksLine(List<Parcel> parcels) =>
       parcels.map((p) => p.trackCode).join(', ');
 
-  Future<void> _openBank(BuildContext context, String key) async {
-    for (final scheme in BrandConstants.bankPaymentUris(key)) {
-      try {
-        final ok = await launchUrl(
-          Uri.parse(scheme),
-          mode: LaunchMode.externalApplication,
-        );
-        if (ok) return;
-      } catch (_) {}
-    }
-
-    final pkg = BrandConstants.bankPackages[key];
-    if (pkg != null && Theme.of(context).platform == TargetPlatform.android) {
-      try {
-        final ok = await launchUrl(
-          Uri.parse(
-            'intent://pay/#Intent;scheme=https;package=$pkg;end',
-          ),
-          mode: LaunchMode.externalApplication,
-        );
-        if (ok) return;
-      } catch (_) {}
-    }
-
-    final store = Theme.of(context).platform == TargetPlatform.iOS
-        ? (BrandConstants.bankIosStoreUrls[key] ??
-            BrandConstants.bankStoreUrls[key])
-        : BrandConstants.bankStoreUrls[key];
-    if (store != null) {
-      await launchUrl(Uri.parse(store), mode: LaunchMode.externalApplication);
-    }
+  Future<void> _copyWallet(BuildContext context, AppStrings s) async {
+    await Clipboard.setData(
+      ClipboardData(text: BrandConstants.dcWallet),
+    );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(s.copied),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   void _showDeliveryMenuSheet(
@@ -140,36 +121,33 @@ class OrdersListScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          _BankTile(
-                            asset: CargoIconAssets.bankDushanbe,
-                            label: 'Dushanbe City',
-                            onTap: () => _openBank(ctx, 'dushanbe'),
-                          ),
-                          _BankTile(
-                            asset: CargoIconAssets.bankEskhata,
-                            label: 'Eskhata',
-                            onTap: () => _openBank(ctx, 'eskhata'),
-                          ),
-                          _BankTile(
-                            asset: CargoIconAssets.bankAlif,
-                            label: 'Alif',
-                            onTap: () => _openBank(ctx, 'alif'),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
                       Text(
                         s.isRu
-                            ? 'Перевод на ДС ${BrandConstants.dcWallet} · отправьте скрин → админу'
-                            : 'Ба ДС ${BrandConstants.dcWallet} · скрин → ба админ',
+                            ? 'Оплата за нашу доставку (логистика CargoLine.TJ). '
+                                'Переведите на кошелёк и отправьте скрин админу в WhatsApp.'
+                            : 'Пардохт барои расонидани CargoLine.TJ. '
+                                'Ба ҳамён гузаронед ва скринро ба админ дар WhatsApp фиристед.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: onSheetMuted,
                           fontSize: 12,
                           height: 1.35,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => _copyWallet(ctx, s),
+                        icon: const Icon(Icons.copy_rounded, size: 18),
+                        label: Text(
+                          s.isRu
+                              ? 'Скопировать кошелёк ${BrandConstants.dcWallet}'
+                              : 'Ҳамёнро нусха кунед ${BrandConstants.dcWallet}',
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: onSheet,
+                          side: BorderSide(
+                            color: onSheet.withValues(alpha: 0.45),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -630,60 +608,3 @@ class OrdersListScreen extends StatelessWidget {
   }
 }
 
-class _BankTile extends StatelessWidget {
-  const _BankTile({
-    required this.asset,
-    required this.label,
-    required this.onTap,
-  });
-
-  final String asset;
-  final String label;
-  final VoidCallback onTap;
-
-  static const _iconSize = 72.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final labelColor =
-        isDark ? Colors.white.withValues(alpha: 0.92) : Colors.black87;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: SizedBox(
-        width: 96,
-        child: Column(
-          children: [
-            Image.asset(
-              asset,
-              width: _iconSize,
-              height: _iconSize,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.medium,
-              errorBuilder: (_, __, ___) => Icon(
-                Icons.account_balance_rounded,
-                size: _iconSize,
-                color: CargoColors.red.withValues(alpha: 0.9),
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: labelColor,
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                height: 1.15,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

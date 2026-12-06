@@ -54,7 +54,7 @@ class AppStrings {
   String get workHours =>
       isRu ? 'Работаем ежедневно с 9:00 до 19:00' : 'Ҳар рӯз аз 9:00 то 19:00';
   String get downloadMarketplace =>
-      isRu ? 'Скачайте маркетплейс' : 'Бозорро боргирӣ кунед';
+      isRu ? 'Скачайте приложение' : 'Барномаро боргирӣ кунед';
   String get chinaWarehouse =>
       isRu ? 'Адрес доставки' : 'Суроғаи расонидан';
   String get copyAll => isRu ? 'Скопировать все' : 'Ҳамаашро нусха бардоред';
@@ -69,7 +69,7 @@ class AppStrings {
   String get trackCodeHint =>
       isRu ? 'Введите ваш трек-код' : 'Трек-коди худро ворид кунед';
   String get selectMarketplace =>
-      isRu ? 'Выберите маркетплейс' : 'Бозорро интихоб кунед';
+      isRu ? 'Источник заказа' : 'Манбаи фармоиш';
   String get yourId => isRu ? 'Ваш ID' : 'ID-и шумо';
   String get warehousePhone => isRu ? 'Телефон склада' : 'Телефони анбор';
   String get address => isRu ? 'Адрес' : 'Суроға';
@@ -179,15 +179,13 @@ class AppStrings {
       : 'Тугмаи «Ҳамаашро нусха бардоред»-ро дар саҳифаи асосӣ истифода баред.';
 
   String marketplaceLabel(MarketplaceKey key) {
+    // Generic label only — do not display third-party brand names in UI.
     switch (key) {
       case MarketplaceKey.pinduoduo:
-        return 'Pinduoduo';
       case MarketplaceKey.taobao:
-        return 'Taobao';
       case MarketplaceKey.alibaba1688:
-        return '1688';
       case MarketplaceKey.poizon:
-        return 'Poizon';
+        return isRu ? 'Онлайн-заказ' : 'Фармоиши онлайн';
     }
   }
 }

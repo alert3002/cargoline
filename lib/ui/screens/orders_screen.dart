@@ -21,7 +21,6 @@ class OrdersScreen extends StatefulWidget {
 
 class _OrdersScreenState extends State<OrdersScreen> {
   final _trackController = TextEditingController();
-  MarketplaceKey _marketplace = MarketplaceKey.pinduoduo;
 
   static const _mainStatuses = [
     ParcelStatusKey.chinaWarehouse,
@@ -61,7 +60,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
   Future<void> _submit(AppStrings s) async {
     final err = await context.read<ParcelProvider>().addTrackCode(
           _trackController.text,
-          _marketplace,
+          MarketplaceKey.pinduoduo,
         );
     String? msg;
     switch (err) {
@@ -173,38 +172,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          MarketplaceKey.pinduoduo,
-                          MarketplaceKey.taobao,
-                          MarketplaceKey.alibaba1688,
-                        ].map((m) {
-                          final sel = _marketplace == m;
-                          return ChoiceChip(
-                            label: Text(s.marketplaceLabel(m)),
-                            selected: sel,
-                            onSelected: (_) =>
-                                setState(() => _marketplace = m),
-                            selectedColor:
-                                CargoColors.red.withValues(alpha: 0.12),
-                            visualDensity: VisualDensity.compact,
-                            labelStyle: TextStyle(
-                              color: sel
-                                  ? CargoColors.red
-                                  : CargoColors.textSecondary,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 11,
-                            ),
-                            side: BorderSide(
-                              color:
-                                  sel ? CargoColors.red : Colors.transparent,
-                            ),
-                          );
-                        }).toList(),
                       ),
                       const SizedBox(height: 8),
                       SizedBox(
