@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Brand + light/dark tokens.
 class CargoColors {
@@ -161,40 +160,42 @@ class CargoTheme extends ThemeExtension<CargoTheme> {
 }
 
 class ParcelAppTheme {
+  /// System fonts only — no GoogleFonts runtime fetch (avoids launch crash
+  /// when allowRuntimeFetching is false and fonts are not bundled).
   static TextTheme _textTheme(Color primary, Color secondary, Color titles) {
-    return GoogleFonts.plusJakartaSansTextTheme().copyWith(
-      displayLarge: GoogleFonts.plusJakartaSans(
+    return TextTheme(
+      displayLarge: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w800,
         color: titles,
         letterSpacing: -0.5,
       ),
-      headlineMedium: GoogleFonts.plusJakartaSans(
+      headlineMedium: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w700,
         color: titles,
       ),
-      titleLarge: GoogleFonts.plusJakartaSans(
+      titleLarge: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w700,
         color: titles,
       ),
-      titleMedium: GoogleFonts.plusJakartaSans(
+      titleMedium: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: primary,
       ),
-      bodyLarge: GoogleFonts.plusJakartaSans(
+      bodyLarge: TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w400,
         color: primary,
       ),
-      bodyMedium: GoogleFonts.plusJakartaSans(
+      bodyMedium: TextStyle(
         fontSize: 13,
         fontWeight: FontWeight.w400,
         color: secondary,
       ),
-      labelLarge: GoogleFonts.plusJakartaSans(
+      labelLarge: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w700,
         color: Colors.white,
@@ -217,12 +218,12 @@ class ParcelAppTheme {
         onSurface: CargoColors.lightText,
       ),
       extensions: const [cargo],
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: CargoColors.lightText,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
+        titleTextStyle: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w800,
           color: CargoColors.lightText,
@@ -258,12 +259,12 @@ class ParcelAppTheme {
         onSurface: CargoColors.darkText,
       ),
       extensions: const [cargo],
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: CargoColors.darkText,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
+        titleTextStyle: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w800,
           color: CargoColors.darkText,
@@ -292,7 +293,7 @@ class ParcelAppTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          textStyle: GoogleFonts.plusJakartaSans(
+          textStyle: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
           ),
@@ -329,7 +330,7 @@ class ParcelAppTheme {
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: CargoColors.accent, width: 1.4),
         ),
-        hintStyle: GoogleFonts.plusJakartaSans(
+        hintStyle: TextStyle(
           color: cargo.textSecondary,
           fontSize: 14,
         ),
@@ -338,7 +339,7 @@ class ParcelAppTheme {
   static SnackBarThemeData _snackBars() => SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: CargoColors.darkCard,
-        contentTextStyle: GoogleFonts.plusJakartaSans(
+        contentTextStyle: const TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.w600,
         ),

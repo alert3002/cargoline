@@ -6,13 +6,11 @@ import 'package:cargo_line_tj/services/push_service.dart';
 import 'package:cargo_line_tj/ui/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 /// Cold start: first frame = cinematic welcome (no await SharedPreferences).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  GoogleFonts.config.allowRuntimeFetching = false;
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(

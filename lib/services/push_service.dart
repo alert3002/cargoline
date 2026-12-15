@@ -108,8 +108,12 @@ class PushService {
 
   static Future<void> sync(String? accessToken) async {
     _access = accessToken;
-    await start();
-    await _upload();
+    try {
+      await start();
+      await _upload();
+    } catch (_) {
+      // Never crash the app if push registration fails.
+    }
   }
 
   static Future<void> _upload() async {
